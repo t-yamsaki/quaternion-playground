@@ -1,16 +1,47 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2b"><meta name="description" content="Quaternion Chain — Dual Chain：6枚のカード、5ラウンドの同時選択。6種類のCPUと同一端末での2人対戦。"><title>Quaternion Chain — Dual Chain | Quaternion Playground</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
-<body><header class="mast"><div class="brand"><span class="brandmark" aria-hidden="true">Q₈</span><div><span class="eyebrow">QUATERNION PLAYGROUND</span><h1>Quaternion Chain <span>— Dual Chain <small>v0.2</small></span></h1></div></div><nav class="mast-nav" aria-label="ページ内とトップページ"><a href="../" class="textlink">← トップページ</a><a href="#tutorial" class="textlink">遊び方 ↓</a></nav></header>
-<main><section class="intro"><div><span class="eyebrow accent">QUATERNION PLAYGROUND / v0.2.0</span><h2>一手が、次の勝敗を変える。</h2><p>四元数でつながる5ラウンドの対戦。カードを使い切る前に、相手の狙いを読もう。</p></div><div class="setup"><label for="opponent">対戦相手</label><div class="setup-row"><select id="opponent"><option value="Random">Beginner · ランダム</option><option value="Read-safe" selected>Tactician · 読み防御</option><option value="Read-strike">Tactician · 読み攻撃</option><option value="Bayes-Plan">Adaptive · 適応型</option><option value="Switch-DP-Action">Mastermind · 先読み型</option><option value="Safe-Select">Guardian · 均衡型</option><option value="local">2人対戦 · 同じ端末</option></select><button id="restart" class="secondary">新しい対戦</button></div><p id="cpu-desc" class="muted"></p></div></section>
-<div id="error" role="alert" hidden></div>
-<section class="arena" aria-label="対戦盤"><div class="arena-top"><div><span class="eyebrow">MATCH</span><div id="round" class="round"></div></div><div id="rounddots" class="rounddots" aria-hidden="true"></div><span id="status-tag" class="tag"></span></div>
-<div class="scoreboard"><div class="score side-a"><span id="a-name">あなた</span><strong id="sa">0</strong><small id="a-left">残り6枚</small></div><div class="state"><span>共有状態 q</span><strong id="q">1</strong><small id="q-meaning">無得点の状態</small></div><div class="score side-b"><span id="b-name">CPU</span><strong id="sb">0</strong><small id="b-left">残り6枚</small></div></div>
-<div class="opponent-hand"><span id="opp-label">相手の残り手札</span><div id="opp-hand" class="mini-hand"></div></div>
-<div id="message" class="message" role="status" aria-live="polite"></div>
-<div id="handoff" class="handoff" hidden><h3>端末をプレイヤーBに渡してください</h3><p>Aの選択は非表示です。Bが準備できたら続けてください。</p><button id="handoff-btn" class="primary">Bの手番を開始</button></div>
-<div id="play-area"><div class="hand-head"><h3 id="hand-label">あなたの手札</h3><span class="muted">カードを選び、確定</span></div><div id="hand" class="hand"></div><div class="action-row"><button id="commit" class="primary" disabled>カードを確定</button><button id="next" class="primary" hidden>次のラウンド →</button></div></div></section>
-<div class="analysis-grid" id="analysis-area"><section class="panel"><div class="panel-head"><div><span class="eyebrow">TACTICAL VIEW</span><h3>勝敗マトリクス</h3></div><label class="toggle"><input type="checkbox" id="show-state"> 遷移先も表示</label></div><p class="muted" id="matrix-caption">行＝あなた、列＝相手。今の共有状態からの結果。</p><div id="matrix" class="table-wrap"></div><div class="legend"><span class="win">○ 得点</span><span class="lose">× 失点</span><span class="draw">— 無得点</span></div></section>
-<section class="panel"><div class="panel-head"><div><span class="eyebrow">STRATEGY GUIDE</span><h3>戦略ガイド</h3></div><label class="toggle"><input type="checkbox" id="guide-toggle" checked> 表示</label></div><div id="guide"></div><p id="guide-note" class="muted">候補はあくまで判断の補助。複数候補は同評価です。クリックで手札を選択できます。</p></section></div>
-<section class="panel history-panel"><div class="panel-head"><div><span class="eyebrow">MATCH LOG</span><h3>対戦履歴</h3></div><span class="muted">公開済みの選択のみ</span></div><div id="history" class="table-wrap"></div><details id="belief-box" hidden><summary>CPUの相手モデル推定（公開済みラウンドから）</summary><p class="muted">あなたの行動を7種類のモデルで推定した参考値。正しい戦略名を断定するものではありません。</p><div id="belief"></div></details></section>
-<section class="panel tutorial" id="tutorial"><span class="eyebrow">HOW TO PLAY</span><h3>遊び方</h3><div class="tutorial-grid"><article><span class="step">01</span><h4>同時に1枚出す</h4><p>双方が6枚から1枚選択。使ったカードは再使用できません。CPUはあなたが確定する前にカードを選びます。</p></article><article><span class="step">02</span><h4>共有状態が変わる</h4><p>初期状態は 1。Aが a、Bが b を出すと、新状態は <b>q′ = b⁻¹ q a</b> です。順番が重要です。</p></article><article><span class="step">03</span><h4>得点する</h4><p>+i / +j / +k ならAに1点、−i / −j / −k ならBに1点。±1なら双方0点。</p></article><article><span class="step">04</span><h4>5ラウンドで決着</h4><p>合計点の多い側が勝ち。同点は引き分け。各自1枚を残して終了します。</p></article></div><details open><summary>四元数ならではの面白さ：順序で結果が変わる</summary><div class="math-demo"><div><b>i → j</b><span>i × j = +k</span></div><div><b>j → i</b><span>j × i = −k</span></div></div><p>相手のカード列を固定して、異なる軸の自分の最初の2枚の順番を交換すると、その2枚を出し終えた後の共有状態は符号が反転します。以後も同じカード列なら得点の向きが反転します。実際の対戦では相手も行動を変えるので、結果が必ず逆転するという意味ではありません。</p><p>計算はマトリクスに任せて大丈夫です。まずは「今の得点」と「次の状態」の違いを意識して遊んでみてください。</p></details><details><summary>戦略の相性とCPUについて</summary><p>攻撃 → 温存 → 読み防御 → 攻撃、という循環がPhase 6Aの固定戦略実験で観測されました。人間の勝率を保証するものではありません。Guardianは期待勝敗値のミニマックス安全性を保つ戦略ですが、個々の試合では負けることもあります。</p><p>Adaptive・Mastermind・GuardianはPhase 6Bの公開履歴に依存する方策を事前計算した表を使います。相手の未公開カードや未来の実際の選択は参照しません。学習は1試合ごとにリセットされます。</p></details></section>
-</main><footer>Quaternion Playground v0.2.0 · Dual Chain v0.2 · 日本語中心のUI</footer><script src="./policies.js"></script><script src="./engine.js"></script><script src="./app.js"></script></body></html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Quaternion Chain — Dual Chain. Five simultaneous rounds, six CPUs and pass-and-play. 日本語 / English.">
+  <title>Quaternion Chain — Dual Chain | Quaternion Playground</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css?v=0.2.0-ui2">
+  <link rel="stylesheet" href="./style.css?v=0.2.0-ui2">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../" data-home>Quaternion Playground</a><button id="language" type="button">English</button></header>
+  <main>
+    <nav class="game-nav" data-i18n-aria="nav">
+      <a href="../?game=rps" data-game="rps"><span>01</span> Quaternion RPS</a>
+      <a href="../?game=deck" data-game="deck"><span>02</span> Quaternion Deck</a>
+      <a href="./" aria-current="page"><span>03</span> Quaternion Chain <small>— Dual Chain</small></a>
+    </nav>
+    <div class="page-heading"><div><h1>Quaternion Chain <span>— Dual Chain</span></h1><p data-i18n="subtitle"></p></div><a href="../" data-home data-i18n="back"></a></div>
+    <div id="error" role="alert" hidden></div>
+    <div class="play-layout">
+      <section class="match-panel" data-i18n-aria="arena">
+        <div class="setup"><label for="opponent" data-i18n="opponent"></label><div class="setup-row"><select id="opponent">
+          <option value="Random" data-i18n="cpu-Random"></option><option value="Read-safe" selected data-i18n="cpu-Read-safe"></option><option value="Read-strike" data-i18n="cpu-Read-strike"></option><option value="Bayes-Plan" data-i18n="cpu-Bayes-Plan"></option><option value="Switch-DP-Action" data-i18n="cpu-Switch-DP-Action"></option><option value="Safe-Select" data-i18n="cpu-Safe-Select"></option><option value="local" data-i18n="cpu-local"></option>
+        </select><button id="restart" type="button" data-i18n="restart"></button></div><p id="cpu-desc" class="muted"></p></div>
+        <div class="arena-top"><strong id="round"></strong><div id="rounddots" class="rounddots" aria-hidden="true"></div><span id="status-tag" class="tag"></span></div>
+        <div class="scoreboard"><div class="score"><span id="a-name"></span><strong id="sa">0</strong><small id="a-left"></small></div><div class="state"><span data-i18n="state"></span><strong id="q">1</strong><small id="q-meaning"></small></div><div class="score"><span id="b-name"></span><strong id="sb">0</strong><small id="b-left"></small></div></div>
+        <div class="opponent-hand"><span id="opp-label"></span><div id="opp-hand" class="mini-hand"></div></div>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <div id="handoff" class="handoff" hidden><h2 data-i18n="handoffTitle"></h2><p data-i18n="handoffHelp"></p><button id="handoff-btn" class="primary" data-i18n="handoffButton"></button></div>
+        <div id="play-area"><div class="hand-head"><h2 id="hand-label"></h2><span class="muted" data-i18n="selectHint"></span></div><div id="hand" class="hand"></div><div class="action-row"><button id="commit" class="primary" disabled data-i18n="commit"></button><button id="next" class="primary" hidden></button></div></div>
+      </section>
+      <aside class="analysis-grid" id="analysis-area">
+        <section class="panel"><div class="panel-head"><h2 data-i18n="matrix"></h2><label class="toggle"><input type="checkbox" id="show-state"><span data-i18n="showState"></span></label></div><p class="muted" id="matrix-caption"></p><div id="matrix" class="table-wrap"></div><div class="legend"><span class="win">○ <span data-i18n="score"></span></span><span class="lose">× <span data-i18n="concede"></span></span><span class="draw">— <span data-i18n="neutral"></span></span></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-i18n="guide"></h2><label class="toggle"><input type="checkbox" id="guide-toggle" checked><span data-i18n="show"></span></label></div><div id="guide"></div><p id="guide-note" class="muted"></p></section>
+      </aside>
+    </div>
+    <details class="panel history-panel"><summary data-i18n="history"></summary><p class="muted" data-i18n="publicOnly"></p><div id="history" class="table-wrap"></div><details id="belief-box" hidden><summary data-i18n="beliefTitle"></summary><p class="muted" data-i18n="beliefHelp"></p><div id="belief"></div></details></details>
+    <details class="panel tutorial" id="tutorial"><summary data-i18n="rules"></summary><div class="tutorial-grid">
+      <article><span class="step">01</span><h3 data-i18n="step1Title"></h3><p data-i18n="step1"></p></article><article><span class="step">02</span><h3 data-i18n="step2Title"></h3><p data-i18n="step2"></p></article><article><span class="step">03</span><h3 data-i18n="step3Title"></h3><p data-i18n="step3"></p></article><article><span class="step">04</span><h3 data-i18n="step4Title"></h3><p data-i18n="step4"></p></article>
+    </div><p data-i18n="localHelp"></p><details><summary data-i18n="orderTitle"></summary><div class="math-demo"><span>i × j = +k</span><span>j × i = −k</span></div><p data-i18n="orderHelp"></p><p data-i18n="mathHelp"></p></details><details><summary data-i18n="cpuTitle"></summary><p data-i18n="cycleHelp"></p><p data-i18n="policyHelp"></p></details></details>
+  </main>
+  <footer data-i18n="footer"></footer>
+  <noscript>JavaScriptを有効にしてください。Please enable JavaScript to play.</noscript>
+  <script src="../js/locale.js?v=0.2.0-ui2"></script><script src="./i18n.js?v=0.2.0-ui2"></script><script src="./policies.js"></script><script src="./engine.js"></script><script src="./app.js?v=0.2.0-ui2"></script>
+</body></html>

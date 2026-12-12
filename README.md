@@ -8,7 +8,7 @@
 | インストール・登録不要。PC / スマートフォン対応。 |
 | **[▶ トップページで遊ぶ](https://t-yamsaki.github.io/quaternion-playground/)** · **[▶ Quaternion Chain — Dual Chain](https://t-yamsaki.github.io/quaternion-playground/chain/)** |
 
-トップページ・RPS・Deckは日本語 / English切り替えに対応。**Dual ChainのUIは現時点では日本語中心**です。このブランチはv0.2.0のリリース候補で、公開URLへの反映はmainへのマージとPagesのデプロイ完了後です。
+**RPS・Deck・Dual Chainの全ゲームが日本語 / English切り替えに対応**しています。このブランチはv0.2.0のリリース候補で、公開URLへの反映はmainへのマージとPagesのデプロイ完了後です。
 
 ## ローカル起動
 
@@ -28,7 +28,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ### Quaternion Deck
 
-双方が6種類を1枚ずつ持ち、同時に1枚出してRPSと同じ判定をします。一度出したカードは使えません。全6ラウンドの勝利数で決着し、同数なら引き分けです。
+双方が6種類を1枚ずつ持ち、カードを選択して「カードを確定」を押すと同時に公開し、RPSと同じ判定をします。確定前は選び直せます。一度出したカードは使えません。全6ラウンドの勝利数で決着し、同数なら引き分けです。
 
 ランダムCPUと2ラウンド先読みCPUを選択可能。先読みは得点差の純粋maximin探索で、混合戦略のナッシュ均衡解ではありません。RPS・DeckともCPUはあなたの選択前に手を確定します。設定変更はリセット・再戦から適用します。
 
@@ -54,9 +54,17 @@ CPU戦ではあなたがAです。CPUは各ラウンド開始時、あなたが�
 
 名前は特徴を表し、全相手に対する強さの順位ではありません。後半3種は提供済みの事前計算表 `chain/policies.js` を使用します。リリース統合では変更・再生成していません。
 
-勝敗マトリクスは現在の共有状態と残り手札に応じて更新します。○は自分の得点、×は相手の得点、—は無得点。「遷移先も表示」で次の状態を確認できます。黄色の列は相手が目先の得点差を最大化する場合の候補です。
+勝敗マトリクスは現在の共有状態と残り手札に応じて更新します。○は自分の得点、×は相手の得点、—は無得点。「遷移先も表示」で次の状態を確認できます。黄色で＊付きの列は相手が目先の得点差を最大化する場合の候補です。
 
 戦略ガイドは攻撃・防御・温存・状態操作・読み防御・読み攻撃の候補を示します。同評価の候補は複数表示され、クリックして選択できます。温存と状態操作も最終ラウンドでは目先の得点差を優先します。ガイドは判断の補助で、勝利を保証しません。公開された両者のカード、状態遷移、得点は対戦履歴に残ります。
+
+## 共通UI・言語設定
+
+全ゲームを明るい配色に統一し、i＝青・j＝紫・k＝緑を共通化しています。選択中は枠とチェック、使用済みは文字と打ち消し線でも区別します。RPSは1クリックで対戦し、DeckとDual Chainは選択→確定の2段階です。
+
+PCでは対戦盤の横、狭い画面では直下に分析欄を配置。詳しいルール・数学の説明・対戦履歴は折りたたみで開けます。結果の短い演出はOSの「動きを減らす」に従います。ダークモードは未実装です。
+
+言語は全ページ共通のLocalStorageキー `quaternion-playground.language` に保存します。保存が拒否されても、相対リンクの `lang=ja/en` パラメータで往復・再読み込み時に引き継ぎます。URLに明示された有効な言語を優先します。切り替えでは進行中の得点・手札・選択・CPUの確定済みカード・2人対戦の非表示状態を維持します。CPU説明、ガイド、履歴、確認ダイアログ、エラー、読み上げラベルも翻訳対象です。
 
 ## 旧Chainから変更した理由
 
@@ -99,7 +107,7 @@ Phase 6Cのmatchedは正3・負3・中立2に加えて中心要素による符�
 - 戦略集合・相手モデル・得点関数・探索後の候補選定に依存する結果であり、独立した確認実験ではありません。
 - Q8が他の群より普遍的に優れているとは言えません。**非可換性は戦略間の循環の必要条件ではありません。** 持続する順序依存性と循環の多さは別の性質です。
 - 適応CPUは未知の人間に対する最適性を保証しません。対局をまたぐ学習、オンライン対人戦はありません。
-- Dual Chainの全面英語化と戦績の永続保存は未対応。RPS・DeckのLocalStorage戦績は維持し、旧Chainの保存値を新ルールの戦績に流用しません。Dual Chainの履歴は再戦・ページ移動でリセットされます。
+- Dual Chainの戦績の永続保存は未対応。RPS・DeckのLocalStorage戦績は維持し、旧Chainの保存値を新ルールの戦績に流用しません。Dual Chainの履歴は再戦・ページ移動でリセットされます。
 - Safari / Firefox・実機での操作、公開後のPages配信はリリース後にも確認が必要です。
 
 ## 構成・テスト
@@ -111,6 +119,8 @@ chain/index.html          Dual Chainの画面とチュートリアル
 chain/style.css           Dual Chainのレスポンシブ表示
 chain/engine.js            Dual Chainの群演算・ルール・戦略
 chain/app.js               対戦UI・CPUの事前確定・端末受け渡し
+chain/i18n.js              Dual Chainの日英文言
+js/locale.js / shared.css  共通言語設定・ライトテーマ
 chain/policies.js          提供済みの事前計算方策（変更禁止）
 tests/                    既存テストとDual Chainの回帰検証
 research/dual_chain/       Phase 6A〜6Cの既存コード・結果・検証ログ
@@ -123,13 +133,13 @@ npm test
 npm run analyze
 ```
 
-`npm test`はQ8の群公理、RPS全36組、Deck全720順列、旧Chainの後手必勝・全探索・保存を検証します。追加のDual Chainテストは全288遷移、全518,400対局履歴、到達可能な盤面でのガイドと勝敗表、事前計算表の全行・インデックス、6×6 CPU組合せの720対戦、Guardianの最適応答に対する安全性、順序交換の符号反転を検証します。
+`npm test`はQ8の群公理、RPS全36組、Deck全720順列、旧Chainの後手必勝・全探索・保存を検証します。追加のDual Chainテストは全288遷移、全518,400対局履歴、到達可能な盤面でのガイドと勝敗表、事前計算表の全行・インデックス、6×6 CPU組合せの720対戦、Guardianの最適応答に対する安全性、順序交換の符号反転を検証します。共通言語設定の保存拒否・URL引継ぎと、日英文言・変数・チュートリアル翻訳の整合性も検証します。
 
 `npm run analyze`は従来の固定seedによる8,000対戦・旧Chainの全探索です。Dual Chainの研究を再実行する必要はありません。研究の再現環境・コマンドは各フェーズREADMEにあります。
 
 ## 公開とプライバシー
 
-外部API・CDN・外部フォント・解析トラッキングは使用しません。RPS・Deckの戦績だけをLocalStorage（`quaternion-playground.v1`）に保存し、外部送信しません。保存拒否時もプレイ可能です。
+外部API・CDN・外部フォント・解析トラッキングは使用しません。RPS・Deckの戦績をLocalStorage（`quaternion-playground.v1`）に、共通の言語設定を別キーに保存し、外部送信しません。保存拒否時もプレイ可能です。
 
 公開前にGit対象ファイル・過去の履歴・作成者情報を確認し、GitHubのnoreplyメールでコミットしてください。`.env`、キャッシュ、一時ファイルは除外します。研究の元データと検証ログは根拠として同梱し、研究再実行時のキャッシュはGitに含めません。
 
@@ -143,8 +153,8 @@ CSS・スクリプト・favicon・モジュールは相対パスで参照して�
 
 ## English quick start
 
-Run `python -m http.server 8000 --bind 127.0.0.1` at the repository root. Open `/` for RPS and Deck (Japanese / English), or `/chain/` for **Quaternion Chain — Dual Chain (primarily Japanese UI)**.
+Run `python -m http.server 8000 --bind 127.0.0.1` at the repository root. Open `/` for RPS and Deck (Japanese / English), or `/chain/` for **Quaternion Chain — Dual Chain**. All three games support Japanese / English, with a shared language preference.
 
-Dual Chain uses five simultaneous rounds, six signed imaginary cards per player, no reuse, and `q′ = b⁻¹ q a`. Positive imaginary states score for A, negative ones for B, and ±1 score neither. Most points wins; equal scores draw. Choose one of six CPUs or pass-and-play on the same device. The CPU commits before your current selection. The former alternating Chain remains in research logic/tests, but is no longer offered in the game picker.
+Dual Chain uses five simultaneous rounds, six signed imaginary cards per player, no reuse, and `q′ = b⁻¹ q a`. Positive imaginary states score for A, negative ones for B, and ±1 score neither. Most points wins; equal scores draw. Choose one of six CPUs or pass-and-play on the same device. Deck and Dual Chain use select-then-confirm; RPS plays immediately. Language changes preserve the current match and hidden selections. The CPU commits before your current selection. The former alternating Chain remains in research logic/tests, but is no longer offered in the game picker.
 
 Research findings are conditional numerical results, not human-playtest evidence or universal superiority of Q8. See the [Phase 6A–6C research notes](research/dual_chain/README.md) and [changelog](CHANGELOG.md).

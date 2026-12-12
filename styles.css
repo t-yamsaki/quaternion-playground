@@ -780,3 +780,14 @@ footer {
   .card-face { transform:none!important; }
   .arena::before { animation:none!important; }
 }
+
+/* Compact play area; detailed help and session history are optional. */
+.intro{padding:22px 0 6px}.intro h1{font-size:clamp(25px,3vw,38px);margin-bottom:8px}.intro p{font-size:13px}
+.game-panel,.guide,.statistics,.history-panel{background:#fff;border-color:var(--line)}
+.game-heading h1{font-size:30px;margin-bottom:6px}.game-heading p{margin-bottom:12px;font-size:13px}
+.game-panel .arena{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:180px;padding:16px 10px}.game-panel .arena [aria-hidden=true]{display:none}
+.equation{font-size:32px;gap:12px}.preview-card{min-width:65px;min-height:74px}.arena h3{font-size:23px;margin-top:10px}.arena p{margin-top:8px}
+.confirm-row{display:flex;justify-content:center;margin-top:16px}.game-actions{justify-content:flex-end;margin:12px 0 0}.settings{margin-bottom:4px}
+.guide>details{border-top:1px solid var(--line);margin-top:16px}.history-panel{border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:4px 20px}
+.history-panel ol{padding-left:0;list-style:none}.statistics{margin-top:16px}
+@media(max-width:760px){.intro{padding:16px 0 4px}.intro h1{font-size:27px}.game-panel,.guide{padding:14px}.game-heading h1{font-size:25px}.game-panel .arena{min-height:155px;padding:12px 8px}.equation{font-size:27px;gap:9px}.preview-card{min-width:52px;min-height:60px}.hand-title{margin-top:14px}.game-heading p{min-height:0}.history-panel{padding:4px 14px}.settings+p{font-size:11px}.game-panel .hand{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}}
