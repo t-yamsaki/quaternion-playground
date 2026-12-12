@@ -146,7 +146,7 @@ npm run analyze
 1. `release/dual-chain-v0.2` 上でテスト・差分・方策ハッシュを確認します。
 2. レビュー後、別途承認された手順でmainへマージします。この統合作業ではmainへの直接push・マージはしません。
 3. GitHubの **Settings → Pages → Deploy from a branch → main / (root)** を使用します。公開元ルートの `.nojekyll` を保持。ビルドやActions設定の追加は不要です。
-4. デプロイ完了後、[トップページ](https://t-yamsaki.github.io/quaternion-playground/)からChainへの遷移、[chain/の直接アクセス](https://t-yamsaki.github.io/quaternion-playground/chain/)、`../`での復帰を確認します。
+4. デプロイ完了後、[トップページ](https://t-yamsaki.github.io/quaternion-playground/)からChainへの遷移、[chain/の直接アクセス](https://t-yamsaki.github.io/quaternion-playground/chain/)、RPS・Deckタブでの復帰を確認します。
 5. 公開先で6 CPUの5ラウンド完走・2人対戦の非表示・モバイル幅・コンソールと404の有無を確認します。バージョン表記はv0.2.0です。
 
 CSS・スクリプト・favicon・モジュールは相対パスで参照しています。サブディレクトリ配信に対応し、`chain/.nojekyll` も提供時のまま保持します。[GitHub公式の公開元設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

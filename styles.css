@@ -403,7 +403,6 @@ p,li {
 .matrix .current {
   outline:2px solid var(--ink);
   outline-offset:-2px;
-  background:#f5f7fb;
 }
 details {
   border-top:1px solid var(--line);
