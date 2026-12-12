@@ -4,6 +4,17 @@
 
 HTML / CSS / Vanilla JavaScript のみ。バックエンド、外部API、CDN、外部フォント、ランタイム依存パッケージ、ビルド処理はありません。
 
+## ブラウザで遊ぶ / Play now
+
+| 🎮 Quaternion Playground |
+| :--- |
+| **6枚のカードで、四元数の掛け算を体験。** |
+| じゃんけん感覚の **RPS** · 6ラウンド勝負の **Deck** · 積をつなぐ **Chain** |
+| インストール・登録不要。PC / スマートフォン、日本語 / Englishに対応。 |
+| **[▶ ゲームを開く / Play now](https://t-yamsaki.github.io/quaternion-playground/)** |
+
+公開URL：[https://t-yamsaki.github.io/quaternion-playground/](https://t-yamsaki.github.io/quaternion-playground/)
+
 ## 起動
 
 リポジトリのルートで、Python 3を使って静的サーバーを起動します。
