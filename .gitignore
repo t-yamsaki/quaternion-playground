@@ -10,3 +10,22 @@ playwright-report/
 test-results/
 .vscode/
 .idea/
+
+# Research runtime caches and temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+research/**/.cache/
+research/**/*.tmp
+# Retain supplied validation evidence, not arbitrary runtime logs
+!research/dual_chain/phase6a/explore.log
+!research/dual_chain/phase6a/independent.log
+!research/dual_chain/phase6a/run.log
+!research/dual_chain/phase6a/validation.log
+!research/dual_chain/phase6b/diagnostics.log
+!research/dual_chain/phase6b/run.log
+!research/dual_chain/phase6c/regression.log
+!research/dual_chain/phase6c/run.log
+!research/dual_chain/phase6c/summary_validation.log
+!research/dual_chain/phase6c/supplement.log

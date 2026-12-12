@@ -41,14 +41,14 @@ button:hover:not(:disabled) {
 button:disabled {
   cursor:default;
 }
-button:focus-visible,select:focus-visible,summary:focus-visible {
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible {
   outline:3px solid #e49b18;
   outline-offset:4px;
 }
 h1,h2,h3,p {
   margin-top:0;
 }
-h1,h2,.brand,.games button {
+h1,h2,.brand,.games :is(button,a) {
   font-family:Georgia,"Times New Roman","Noto Serif JP",serif;
 }
 h1 {
@@ -104,7 +104,19 @@ p,li {
   border-bottom:1px solid var(--line);
   gap:22px;
 }
-.games button {
+.games a {
+  text-decoration:none;
+  font-weight:600;
+}
+.games a:hover { background:#edf0f5; }
+.games a small {
+  display:block;
+  margin-top:5px;
+  font:400 12px/1.5 system-ui,sans-serif;
+}
+.games :is(button,a) {
+  min-width:0;
+  overflow-wrap:anywhere;
   border:0;
   border-radius:0;
   padding:14px 10px 16px;
@@ -113,10 +125,10 @@ p,li {
   font-size:clamp(17px,2vw,26px);
   border-bottom:3px solid transparent;
 }
-.games button span {
+.games :is(button,a) span {
   margin-right:8px;
 }
-.games button[aria-pressed=true] {
+.games :is(button,a)[aria-pressed=true] {
   color:var(--ink);
   border-bottom-color:var(--ink);
 }
@@ -592,12 +604,12 @@ footer {
     gap:6px;
     margin-bottom:22px;
   }
-  .games button {
+  .games :is(button,a) {
     font:600 13px system-ui,sans-serif;
     padding:10px 2px 14px;
     line-height:1.45;
   }
-  .games button span {
+  .games :is(button,a) span {
     display:block;
     font:18px Georgia,serif;
     margin-bottom:5px;
@@ -684,7 +696,7 @@ footer {
   .brand {
     font-size:19px;
   }
-  .games button {
+  .games :is(button,a) {
     font-size:12px;
   }
 }
