@@ -1,7 +1,6 @@
 globalThis.DualMessages = {
   "ja": {
     "languageLabel": "表示言語を英語に切り替え",
-    "back": "← トップページ",
     "nav": "ゲームを選択",
     "subtitle": "同時に選ぶ、5ラウンドの読み合い。",
     "opponent": "対戦相手",
@@ -124,7 +123,6 @@ globalThis.DualMessages = {
   },
   "en": {
     "languageLabel": "Switch display language to Japanese",
-    "back": "← All games",
     "nav": "Choose a game",
     "subtitle": "Choose together. Think five rounds ahead.",
     "opponent": "Opponent",
