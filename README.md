@@ -1,166 +1,160 @@
-# Quaternion Playground — v0.1.0
+# Quaternion Playground — v0.2.0
 
-四元数群 Q8 の掛け算で遊ぶ3つのブラウザ対戦ゲーム。日本語 / English、PC / スマートフォン対応。
-
-HTML / CSS / Vanilla JavaScript のみ。バックエンド、外部API、CDN、外部フォント、ランタイム依存パッケージ、ビルド処理はありません。
-
-## ブラウザで遊ぶ / Play now
+四元数群 Q8 の掛け算で遊ぶブラウザ対戦ゲーム。HTML / CSS / Vanilla JavaScriptのみ。バックエンド、外部API、CDN、ビルド処理は不要です。
 
 | 🎮 Quaternion Playground |
 | :--- |
-| **6枚のカードで、四元数の掛け算を体験。** |
-| じゃんけん感覚の **RPS** · 6ラウンド勝負の **Deck** · 積をつなぐ **Chain** |
-| インストール・登録不要。PC / スマートフォン、日本語 / Englishに対応。 |
-| **[▶ ゲームを開く / Play now](https://t-yamsaki.github.io/quaternion-playground/)** |
+| じゃんけん感覚の **RPS** · 6ラウンド勝負の **Deck** · 5ラウンド同時選択の **Dual Chain** |
+| インストール・登録不要。PC / スマートフォン対応。 |
+| **[▶ トップページで遊ぶ](https://t-yamsaki.github.io/quaternion-playground/)** · **[▶ Quaternion Chain — Dual Chain](https://t-yamsaki.github.io/quaternion-playground/chain/)** |
 
-公開URL：[https://t-yamsaki.github.io/quaternion-playground/](https://t-yamsaki.github.io/quaternion-playground/)
+**RPS・Deck・Dual Chainの全ゲームが日本語 / English切り替えに対応**しています。このブランチはv0.2.0のリリース候補で、公開URLへの反映はmainへのマージとPagesのデプロイ完了後です。
 
-## 起動
+## ローカル起動
 
-リポジトリのルートで、Python 3を使って静的サーバーを起動します。
+リポジトリのルートで実行します。
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-ブラウザで <http://127.0.0.1:8000/> を開いてください。任意の静的HTTPサーバーでも動作します。ES Modulesを使うため、`index.html` を `file://` で直接開かず、HTTPで配信してください。
+`http://127.0.0.1:8000/` または `http://127.0.0.1:8000/chain/` を開いてください。トップページはES Modulesを使うので、`file://`ではなくHTTPで配信します。ブラウザで遊ぶためのnpm installやPython研究用パッケージの導入は不要です。
 
-画面上の3つのゲームから選択します。「English / 日本語」で切り替えます。設定変更は「リセット・再戦」またはゲーム選択で次の対戦に適用されます。途中の対戦をリセットしても未完了の勝敗は戦績に入りません。
+## ゲーム
 
-## ルール
+### Quaternion RPS
 
-### 共通の掛け算
+±i・±j・±kから1枚を選び、ランダムCPUと対戦。「あなたのカード × CPUのカード」の順に計算し、正の虚数単位なら勝ち、負なら負け、±1なら引き分けです。カードは毎回使えます。勝敗マトリクスと直近100ラウンドの履歴を表示します。
 
-Q8 = {+1, −1, +i, −i, +j, −j, +k, −k}。
+### Quaternion Deck
 
-- `i² = j² = k² = −1`
-- `ij = k`, `jk = i`, `ki = j`
-- 逆順では符号が変わります：`ji = −k`, `kj = −i`, `ik = −j`
-- 符号の積は通常の掛け算と同じです。
-- 結合律は成り立ちますが、可換ではありません。
+双方が6種類を1枚ずつ持ち、カードを選択して「カードを確定」を押すと同時に公開し、RPSと同じ判定をします。確定前は選び直せます。一度出したカードは使えません。全6ラウンドの勝利数で決着し、同数なら引き分けです。
 
-青はi、紫はj、緑はk。符号はカード上に必ず表示し、色だけで判断する必要はありません。
+ランダムCPUと2ラウンド先読みCPUを選択可能。先読みは得点差の純粋maximin探索で、混合戦略のナッシュ均衡解ではありません。RPS・DeckともCPUはあなたの選択前に手を確定します。設定変更はリセット・再戦から適用します。
 
-### A: Quaternion RPS
+### Quaternion Chain — Dual Chain
 
-6種類（±i、±j、±k）から1枚選び、ランダムCPUと対戦します。`あなたのカード × CPUのカード` の順で計算します。
+1. 双方が±i・±j・±kの6枚を1枚ずつ持ち、共有状態 `q = 1` から開始します。
+2. 同時に1枚選択。Aのカードを `a`、Bのカードを `b` として、`q′ = b⁻¹ q a` に更新します。
+3. 新状態が+i・+j・+kならAに1点、−i・−j・−kならBに1点、±1なら双方無得点です。
+4. 使用済みカードは再使用不可。**全5ラウンド**の合計点で勝敗を決め、同点は引き分け。各自1枚を残して終了します。±1への到達では終了しません。
 
-| 積 | あなたの結果 |
-|---|---|
-| +i / +j / +k | 勝ち |
-| −i / −j / −k | 負け |
-| +1 / −1 | 引き分け |
+CPU戦ではあなたがAです。CPUは各ラウンド開始時、あなたがカードを選ぶ前に手を確定し、現在の未公開カードを参照しません。適応はその試合の公開済み履歴だけに基づき、新しい対戦でリセットします。
 
-カードは毎回再使用可能。勝敗マトリクスに積・勝敗記号・直近の組み合わせを表示します。履歴は直近100ラウンドまでです。CPUはプレイヤーの選択前に次の手を確定します。
+同じ端末での2人対戦では、Aが選んで確定→手札と分析欄を非表示にして端末を渡す→Bが選んで確定→同時公開、の順で進みます。Bの選択画面の表とガイドはB視点です。端末を渡す際は相手の操作を見ないでください。これは同一画面での目隠し機能で、開発者ツールに対する秘匿やネットワーク対戦ではありません。
 
-### B: Quaternion Deck
+| CPU表示 | 方策 | 特徴 |
+|---|---|---|
+| Beginner · ランダム | Random | 残り手札から一様に選択 |
+| Tactician · 読み防御 | Read-safe | 相手の目先の攻撃候補に対する失点を抑える |
+| Tactician · 読み攻撃 | Read-strike | 相手の目先の攻撃候補に対する得点を狙う |
+| Adaptive · 適応型 | Bayes-Plan | 公開履歴から7モデルを推定し、6種類の戦略を選ぶ |
+| Mastermind · 先読み型 | Switch-DP-Action | 戦略変更のモデルと将来の学習を考慮してカードを選ぶ |
+| Guardian · 均衡型 | Safe-Select | ミニマックス継続安全性の条件を満たす戦略から選ぶ |
 
-各プレイヤーは6種類を1枚ずつ持ちます。同時に1枚ずつ出し、RPSと同じ判定を行います。使用済みカードは再使用不可。全6ラウンドの勝利数が多い方が勝ち、同数なら引き分けです。双方の残り手札を表示します。
+名前は特徴を表し、全相手に対する強さの順位ではありません。後半3種は提供済みの事前計算表 `chain/policies.js` を使用します。リリース統合では変更・再生成していません。
 
-- ランダムCPU：残り手札から一様に選択。
-- 先読みCPU：現在と次の計2ラウンドの得点差について、最悪の相手応答を想定するmaximin探索。同評価の手は一様に選択。
-- CPUにはあなたの今回の選択を渡しません。今回のCPU手はあなたの選択前に確定します。
-- 同時出しゲームの混合戦略によるナッシュ均衡解ではありません。勝率向上の保証はありません。全残りラウンドの純粋maximinでは手順が違っても最悪の組み合わせが同じになりやすいため、2ラウンドの有限先読みにしています。
+勝敗マトリクスは現在の共有状態と残り手札に応じて更新します。○は自分の得点、×は相手の得点、—は無得点。「遷移先も表示」で次の状態を確認できます。黄色で＊付きの列は相手が目先の得点差を最大化する場合の候補です。
 
-### C: Quaternion Chain（実験ルール）
+戦略ガイドは攻撃・防御・温存・状態操作・読み防御・読み攻撃の候補を示します。同評価の候補は複数表示され、クリックして選択できます。温存と状態操作も最終ラウンドでは目先の得点差を優先します。ガイドは判断の補助で、勝利を保証しません。公開された両者のカード、状態遷移、得点は対戦履歴に残ります。
 
-共有状態 `q = +1` から開始。最初の状態では勝敗は判定しません。両者は6種類を1枚ずつ持ち、交互に1枚選び、`q ← q × カード` と更新します。
+## 共通UI・言語設定
 
-- +1にしたプレイヤーが勝ち。
-- −1にしたプレイヤーが負け。
-- 使用済みカードは再使用不可。
-- 終局せず全カードを消費した場合は引き分け扱い（下記の通り標準初期状態では到達しません）。
-- 先手 / 後手を選択可能。
-- ランダムCPU、またはメモ化付きnegamaxによる終局までの完全探索CPU。同評価の手は一様に選択。
+全ゲームを明るい配色に統一し、i＝青・j＝紫・k＝緑を共通化しています。選択中は枠とチェック、使用済みは文字と打ち消し線でも区別します。RPSは1クリックで対戦し、DeckとDual Chainは選択→確定の2段階です。
 
-#### 公平性と必勝戦略
+PCでは対戦盤の横、狭い画面では直下に分析欄を配置。詳しいルール・数学の説明・対戦履歴は折りたたみで開けます。結果の短い演出はOSの「動きを減らす」に従います。ダークモードは未実装です。
 
-**現行ルールは後手必勝です。** 先手の初手を `a` とすると、後手は自分の手札に必ず含まれる `a⁻¹` を出せます。従って `a × a⁻¹ = +1` で2手目に勝利できます。虚数単位の逆元は符号を反転したカードです。例：`+i × −i = +1`。
+言語は全ページ共通のLocalStorageキー `quaternion-playground.language` に保存します。保存が拒否されても、相対リンクの `lang=ja/en` パラメータで往復・再読み込み時に引き継ぎます。URLに明示された有効な言語を優先します。切り替えでは進行中の得点・手札・選択・CPUの確定済みカード・2人対戦の非表示状態を維持します。CPU説明、ガイド、履歴、確認ダイアログ、エラー、読み上げラベルも翻訳対象です。
 
-先手の完全探索評価は −1（敗北）。後手の先読みCPUに対して、先手の必勝戦略はありません。学習・実験用としてそのまま実装し、画面でも明示しています。
+## 旧Chainから変更した理由
 
-先手をplayer 0とした到達可能状態の重複除去全探索では **2,476状態**、一意な終局状態は先手勝ち363 / 後手勝ち360 / 引き分け0。これは対局経路数でも勝率でもありません。
+v0.1.0の交互選択型Chainは、先手の初手 `a` に対し後手が `a⁻¹` を出すだけで `aa⁻¹ = +1` に到達するため、後手必勝でした。Dual Chainでは同時選択と5ラウンドの得点制に変更し、この手番による必勝構造を除いています。
 
-全12枚を消費すると、中心部分群 {±1} による商群 Q8/{±1} ではi・j・kがそれぞれ4回現れるため積は単位元です。よってQ8での最終積は必ず±1になり、その手で勝敗が決まります。引き分けの防御的な分岐は実装・テストしていますが、標準初期状態から到達しません。
+旧Chainは通常のゲーム選択から除外しました。研究・比較用の `js/rules.js`・`js/strategies.js` の旧ロジック、既存テスト、`scripts/analyze.js` は保持しています。`npm run analyze` は**旧ChainとDeck**の解析で、Dual Chainの研究結果ではありません。
 
-## テストとバランス検証
+## Mathematical Properties — 数学的性質
 
-Node.js 20以降（依存パッケージのインストール不要）で実行できます。ブラウザで遊ぶだけならNode.jsは不要です。
+- **Q8の構造**：中心は `{±1}`。6つの虚数要素は `x² = −1`、`x⁻¹ = −x` を満たします。異なる虚数軸では `ij = k`、`ji = −k` のように順序で符号が変わります。
+- **プレイヤー交換の対称性**：両者の手札・得点を交換し `q → q⁻¹` とすると、`(b⁻¹qa)⁻¹ = a⁻¹q⁻¹b`。得点の向きも反転し、初期状態と両者の選択肢は対応します。
+- **ミニマックス価値**：終局効用を `sign(Aの合計点 − Bの合計点)` とした有限2人ゼロ和ゲームで、混合戦略を許すと、上の対称性とミニマックス定理から初期価値は0です。各対戦の引き分けや、人間同士の勝率50%を保証する意味ではありません。
+- **持続する順序依存性**：相手のカード列を固定して自分の最初の2枚の異なる軸を入れ替えると、2枚を出し終えた後の状態は符号が反転します。以後の両者のカード列も同一なら、その符号差が残ります。±1はともに無得点なので、全ラウンドの得点や最終勝敗が必ず逆転するわけではありません。
+
+導出・比較条件は[Phase 6C](research/dual_chain/phase6c/README.md)を参照してください。
+
+## Experimental Findings — 既存の検証結果
+
+以下は提供されたPhase 6A〜6Cの成果物に基づきます。**期待勝敗値 `U = P(勝利) − P(敗北)` は−1〜1の比率で、勝率ではありません。** CSVの `score_diff` は別指標の期待累積得点差です。全て5ラウンド、有限状態・履歴の確率伝播またはDPによる浮動小数点計算であり、人間の測定値ではありません。
+
+| 検証 | 主要な結果と条件 | 詳細・元データ |
+|---|---|---|
+| Phase 6A：固定戦略 | 33戦略の探索で、Net → Second-best → Read-safe → Netの循環を観測。各辺のUは **0.448785 / 0.416667 / 0.597222**（同評価の手を一様選択）。候補集合・同点処理・ノイズに依存する探索的結果。 | [README](research/dual_chain/phase6a/README.md)、[CSV](research/dual_chain/phase6a/explore_matchups_5.csv)、[追加検証](research/dual_chain/phase6a/selected_validation.json) |
+| Phase 6B：適応戦略 | Bayes-Planの既知7モデル平均Uは **0.436582**、学習しないPrior-Planは **0.330969**。ラウンド3で戦略を変える4相手では **0.164497 / 0.376736**となり適応が不利になる例もある。27候補×43相手を評価し、ベンチマーク23相手は既知7・モデル外8・切替4・ノイズ4。 | [README](research/dual_chain/phase6b/README.md)、[結果JSON](research/dual_chain/phase6b/results.json)、[学習指標](research/dual_chain/phase6b/mode_metrics.json) |
+| Phase 6C：群の比較 | 位数8の5群、33固定戦略、native / matched得点関数を比較。read層の強い3循環（各辺U ≥ 0.1）はmatchedで **Q8: 162、C4×C2: 204、D4: 66、C2³: 114**。非可換群が一律に上位になるわけではない。全518,400通りの一様カード列で最初の2枚を交換する介入では、最終状態の変化率はQ8・D4で **0.8**、可換群で **0**。 | [README](research/dual_chain/phase6c/README.md)、[群集計](research/dual_chain/phase6c/group_summary.csv)、[向き別集計](research/dual_chain/phase6c/orientation_summary.csv) |
+
+Phase 6Cのmatchedは正3・負3・中立2に加えて中心要素による符号反転条件を課した得点関数族です。集計は自己同型の軌道サイズで重み付けし、必要に応じて両役割を平均します。全ての得点関数を試した結果ではありません。対戦や循環の件数も独立した人間サンプル数ではありません。
+
+### Guardianの安全性：3つの範囲
+
+1. **理論条件**：各公開履歴で、相手の全ての手に対しミニマックス継続価値を下回らない分布を選び続ければ、初期の期待終局効用0を保てます。個々の試合で負けないという条件ではありません。
+2. **Phase 6Bの数値検証**：研究コードのSafe-Selectを全履歴の最適応答で評価したexploitabilityは約 **1.1463×10⁻¹³**（数値誤差の範囲）。安全なモードを選び、該当しなければ均衡方策を使う方式で、全ての安全な分布の中での最適化ではありません。
+3. **今回の配布方策の検証**：提供された `chain/policies.js` のバイト列をSHA-256で固定し、全行の確率・インデックス、6 CPUの合法手と終局、配布Safe-Selectに対する全履歴の最適応答を検査します。安全性テストの許容誤差は **1×10⁻¹⁰**。画面検証ではブラウザがこの表を読み込み、選択前にCPU手を確定することを確認します。理論の記号的証明や、全ブラウザの乱数実装の保証ではありません。
+
+研究成果物の入口は[research/dual_chain/README.md](research/dual_chain/README.md)。研究用Pythonコードはゲームから読み込みません。今回のリリースでは新しい研究実験や方策再生成は行いません。
+
+## Open Questions & Limitations — 未解決点と制約
+
+- 人間によるプレイテストは未実施。学習しやすさ、戦略の使いやすさ、体感上の面白さは未検証です。
+- 戦略集合・相手モデル・得点関数・探索後の候補選定に依存する結果であり、独立した確認実験ではありません。
+- Q8が他の群より普遍的に優れているとは言えません。**非可換性は戦略間の循環の必要条件ではありません。** 持続する順序依存性と循環の多さは別の性質です。
+- 適応CPUは未知の人間に対する最適性を保証しません。対局をまたぐ学習、オンライン対人戦はありません。
+- Dual Chainの戦績の永続保存は未対応。RPS・DeckのLocalStorage戦績は維持し、旧Chainの保存値を新ルールの戦績に流用しません。Dual Chainの履歴は再戦・ページ移動でリセットされます。
+- Safari / Firefox・実機での操作、公開後のPages配信はリリース後にも確認が必要です。
+
+## 構成・テスト
+
+```text
+index.html / .nojekyll     トップページ・静的配信
+js/                       RPS・Deck、保持した旧Chainのルール/CPU/UI/保存
+chain/index.html          Dual Chainの画面とチュートリアル
+chain/style.css           Dual Chainのレスポンシブ表示
+chain/engine.js            Dual Chainの群演算・ルール・戦略
+chain/app.js               対戦UI・CPUの事前確定・端末受け渡し
+chain/i18n.js              Dual Chainの日英文言
+js/locale.js / shared.css  共通言語設定・ライトテーマ
+chain/policies.js          提供済みの事前計算方策（変更禁止）
+tests/                    既存テストとDual Chainの回帰検証
+research/dual_chain/       Phase 6A〜6Cの既存コード・結果・検証ログ
+```
+
+Node.js 20以降で、依存パッケージを追加せず実行できます。
 
 ```sh
 npm test
 npm run analyze
 ```
 
-`npm test` は次を検証します。
+`npm test`はQ8の群公理、RPS全36組、Deck全720順列、旧Chainの後手必勝・全探索・保存を検証します。追加のDual Chainテストは全288遷移、全518,400対局履歴、到達可能な盤面でのガイドと勝敗表、事前計算表の全行・インデックス、6×6 CPU組合せの720対戦、Guardianの最適応答に対する安全性、順序交換の符号反転を検証します。共通言語設定の保存拒否・URL引継ぎと、日英文言・変数・チュートリアル翻訳の整合性も検証します。
 
-- Q8の閉性64通り、結合律512通り、左右単位元、左右逆元、定義関係、非可換性、符号、不正入力。
-- 独立した勝敗表に対する全36組の照合、両者の勝敗整合性。
-- Deck：相手の全720順列でカード消費・6ラウンド終局・勝敗・再使用禁止・状態の不変性。
-- Chain：全初手・両座席での後手必勝、−1による敗北、再使用禁止、終了後操作拒否、引き分け分岐。
-- Chainの全到達状態に対し、ルール関数だけから求めた独立minimaxとCPU評価・選択を照合。
-- CPUの合法手、乱数注入、戦績保存・破損データ・保存拒否時の動作。
+`npm run analyze`は従来の固定seedによる8,000対戦・旧Chainの全探索です。Dual Chainの研究を再実行する必要はありません。研究の再現環境・コマンドは各フェーズREADMEにあります。
 
-`npm run analyze` は到達状態を列挙し、固定seed `20261211` で各CPU組み合わせ1,000対戦、計8,000対戦を実行します。ランダム対戦の結果は参考値であり、公平性の証明ではありません。
+## 公開とプライバシー
 
-| Chain 先手 / 後手 | 先手勝ち | 後手勝ち | 引き分け |
-|---|---:|---:|---:|
-| ランダム / ランダム | 482 | 518 | 0 |
-| 先読み / ランダム | 847 | 153 | 0 |
-| ランダム / 先読み | 0 | 1,000 | 0 |
-| 先読み / 先読み | 0 | 1,000 | 0 |
+外部API・CDN・外部フォント・解析トラッキングは使用しません。RPS・Deckの戦績をLocalStorage（`quaternion-playground.v1`）に、共通の言語設定を別キーに保存し、外部送信しません。保存拒否時もプレイ可能です。
 
-## 構成
+公開前にGit対象ファイル・過去の履歴・作成者情報を確認し、GitHubのnoreplyメールでコミットしてください。`.env`、キャッシュ、一時ファイルは除外します。研究の元データと検証ログは根拠として同梱し、研究再実行時のキャッシュはGitに含めません。
 
-```text
-index.html / .nojekyll      静的配信の入口
-styles.css                 レスポンシブ表示・色・フォーカス
-js/q8.js                   群の要素、積、逆元、表記
-js/rules.js                純粋なゲーム状態遷移・合法手・終局
-js/strategies.js           乱数注入可能なCPU戦略
-js/ui.js                   DOM・操作・CPU手番のタイマー
-js/i18n.js                 日本語 / 英語の文言
-js/storage.js              戦績保存・データ検証
-tests/engine.test.js       Node標準テストランナー
-scripts/analyze.js         DOM不要の大量対戦・全探索
-```
+1. `release/dual-chain-v0.2` 上でテスト・差分・方策ハッシュを確認します。
+2. レビュー後、別途承認された手順でmainへマージします。この統合作業ではmainへの直接push・マージはしません。
+3. GitHubの **Settings → Pages → Deploy from a branch → main / (root)** を使用します。公開元ルートの `.nojekyll` を保持。ビルドやActions設定の追加は不要です。
+4. デプロイ完了後、[トップページ](https://t-yamsaki.github.io/quaternion-playground/)からChainへの遷移、[chain/の直接アクセス](https://t-yamsaki.github.io/quaternion-playground/chain/)、`../`での復帰を確認します。
+5. 公開先で6 CPUの5ラウンド完走・2人対戦の非表示・モバイル幅・コンソールと404の有無を確認します。バージョン表記はv0.2.0です。
 
-Q8を±1〜±4の整数で表します。群演算・ゲーム状態・CPUはDOMとLocalStorageに依存しません。他の有限群へ拡張する際は要素表現・積・カード集合・勝敗ルールを差し替える必要があります。汎用群フレームワークにはしていません。
-
-## 戦績とプライバシー
-
-戦績はこのブラウザのLocalStorage（キー `quaternion-playground.v1`）だけに保存します。RPSはラウンド、DeckとChainは完了した対戦を集計。対戦途中の状態・履歴・言語設定は保存しません。戦績はCPU強度や先後を区別しません。「戦績を消去」で全3ゲームの記録を消せます。保存が拒否されてもメモリ上でプレイを継続できます。
-
-アプリはAPIキー、アカウント、解析・広告トラッキング、外部ネットワーク呼び出しを使用しません。秘密情報をソースに埋め込まないでください。`.env` 等はGit対象外にしています。
-
-公開前には、作業ファイルだけでなく既存のGit履歴・コミットの作者/コミッター情報も確認してください。GitHubのメール非公開設定とnoreplyのコミットメールを使用し、個人メールを含む履歴を公開しないでください。これは今後のコミット設定だけでは過去の履歴から削除されません。必要なら履歴の扱いを決めてから公開してください。
-
-## GitHub Pagesへの公開
-
-1. `npm test` を実行し、変更差分・追加ファイル・コミットメタデータに個人情報や秘密情報がないことを確認します。
-2. リポジトリの `main` ブランチへコミット・pushします。
-3. GitHubのリポジトリ設定で **Pages → Build and deployment → Deploy from a branch** を選択します。
-4. ブランチを `main`、フォルダを `/ (root)` に設定して保存します。
-5. GitHubが表示する公開URLを開きます。このリポジトリ名ならサブパスは `/quaternion-playground/` です。
-
-ルートに `index.html` と `.nojekyll` を配置し、CSS・スクリプト・favicon・モジュールimportはすべて相対パスにしています。ドメイン直下とサブディレクトリのどちらでも配信できます。ビルド・npm install・カスタムドメイン設定は不要です。公開設定そのものはこの実装では変更していません。設定の詳細は[GitHub公式の公開元設定ガイド](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)を参照してください。
-
-## v0.1.0の制約
-
-- Chainは後手必勝の実験ルール。公平な対戦ルールへの変更は別バージョンで検討します。
-- Deckの先読みは2ラウンドの純粋maximin。混合戦略の均衡計算は未実装です。
-- 単一端末・CPU対戦のみ。対人ネットワーク機能はありません。
-- 戦績は端末・ブラウザごと。複数タブ間の同期・進行中対戦の復元はありません。
-- GitHub Pagesの実公開、Safari / Firefox・実機の全組み合わせ検証は公開前の確認対象です。
+CSS・スクリプト・favicon・モジュールは相対パスで参照しています。サブディレクトリ配信に対応し、`chain/.nojekyll` も提供時のまま保持します。[GitHub公式の公開元設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## English quick start
 
-Run `python -m http.server 8000 --bind 127.0.0.1`, then open the local HTTP URL and select **English**. No build or dependencies are required for the game. `npm test` runs the engine/rule tests; `npm run analyze` runs exact Chain analysis and seeded simulations.
+Run `python -m http.server 8000 --bind 127.0.0.1` at the repository root. Open `/` for RPS and Deck (Japanese / English), or `/chain/` for **Quaternion Chain — Dual Chain**. All three games support Japanese / English, with a shared language preference.
 
-RPS multiplies your card by the CPU card: positive imaginary units win, negative imaginary units lose, ±1 draws. Deck uses the same rule for six rounds without replacement; most wins decides the match. Chain alternates right multiplication of a shared state starting at +1: reaching +1 wins, reaching −1 loses. **Chain is experimental and the second player has a forced win by playing the inverse of the opening card.**
+Dual Chain uses five simultaneous rounds, six signed imaginary cards per player, no reuse, and `q′ = b⁻¹ q a`. Positive imaginary states score for A, negative ones for B, and ±1 score neither. Most points wins; equal scores draw. Choose one of six CPUs or pass-and-play on the same device. Deck and Dual Chain use select-then-confirm; RPS plays immediately. Language changes preserve the current match and hidden selections. The CPU commits before your current selection. The former alternating Chain remains in research logic/tests, but is no longer offered in the game picker.
 
-For GitHub Pages, publish the `main` branch’s root folder. All resources use relative paths. Review both source files and existing commit metadata for private information before publishing.
-
-### 操作フィードバック
-
-カードのホバーはマウスのみ、押下はマウス・タップ・キーボードに対応。動くのはカード内部の表示で、ボタンのクリック領域は固定です。結果の淡い色・文字と最新履歴は200〜240msで表示され、Chainの「前の状態 → カード → 新状態」は合計240msで順に強調します。演出は実際の着手時だけ再生し、入力待ちやゲーム状態の更新を遅延させません。言語変更・再戦では再生しません。OSの「動きを減らす」設定ではアニメーションとカード移動を無効にします。外部ライブラリ・動画は使用していません。
+Research findings are conditional numerical results, not human-playtest evidence or universal superiority of Q8. See the [Phase 6A–6C research notes](research/dual_chain/README.md) and [changelog](CHANGELOG.md).

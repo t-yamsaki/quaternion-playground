@@ -41,14 +41,14 @@ button:hover:not(:disabled) {
 button:disabled {
   cursor:default;
 }
-button:focus-visible,select:focus-visible,summary:focus-visible {
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible {
   outline:3px solid #e49b18;
   outline-offset:4px;
 }
 h1,h2,h3,p {
   margin-top:0;
 }
-h1,h2,.brand,.games button {
+h1,h2,.brand,.games :is(button,a) {
   font-family:Georgia,"Times New Roman","Noto Serif JP",serif;
 }
 h1 {
@@ -104,7 +104,19 @@ p,li {
   border-bottom:1px solid var(--line);
   gap:22px;
 }
-.games button {
+.games a {
+  text-decoration:none;
+  font-weight:600;
+}
+.games a:hover { background:#edf0f5; }
+.games a small {
+  display:block;
+  margin-top:5px;
+  font:400 12px/1.5 system-ui,sans-serif;
+}
+.games :is(button,a) {
+  min-width:0;
+  overflow-wrap:anywhere;
   border:0;
   border-radius:0;
   padding:14px 10px 16px;
@@ -113,10 +125,10 @@ p,li {
   font-size:clamp(17px,2vw,26px);
   border-bottom:3px solid transparent;
 }
-.games button span {
+.games :is(button,a) span {
   margin-right:8px;
 }
-.games button[aria-pressed=true] {
+.games :is(button,a)[aria-pressed=true] {
   color:var(--ink);
   border-bottom-color:var(--ink);
 }
@@ -592,12 +604,12 @@ footer {
     gap:6px;
     margin-bottom:22px;
   }
-  .games button {
+  .games :is(button,a) {
     font:600 13px system-ui,sans-serif;
     padding:10px 2px 14px;
     line-height:1.45;
   }
-  .games button span {
+  .games :is(button,a) span {
     display:block;
     font:18px Georgia,serif;
     margin-bottom:5px;
@@ -684,7 +696,7 @@ footer {
   .brand {
     font-size:19px;
   }
-  .games button {
+  .games :is(button,a) {
     font-size:12px;
   }
 }
@@ -768,3 +780,14 @@ footer {
   .card-face { transform:none!important; }
   .arena::before { animation:none!important; }
 }
+
+/* Compact play area; detailed help and session history are optional. */
+.intro{padding:22px 0 6px}.intro h1{font-size:clamp(25px,3vw,38px);margin-bottom:8px}.intro p{font-size:13px}
+.game-panel,.guide,.statistics,.history-panel{background:#fff;border-color:var(--line)}
+.game-heading h1{font-size:30px;margin-bottom:6px}.game-heading p{margin-bottom:12px;font-size:13px}
+.game-panel .arena{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:180px;padding:16px 10px}.game-panel .arena [aria-hidden=true]{display:none}
+.equation{font-size:32px;gap:12px}.preview-card{min-width:65px;min-height:74px}.arena h3{font-size:23px;margin-top:10px}.arena p{margin-top:8px}
+.confirm-row{display:flex;justify-content:center;margin-top:16px}.game-actions{justify-content:flex-end;margin:12px 0 0}.settings{margin-bottom:4px}
+.guide>details{border-top:1px solid var(--line);margin-top:16px}.history-panel{border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:4px 20px}
+.history-panel ol{padding-left:0;list-style:none}.statistics{margin-top:16px}
+@media(max-width:760px){.intro{padding:16px 0 4px}.intro h1{font-size:27px}.game-panel,.guide{padding:14px}.game-heading h1{font-size:25px}.game-panel .arena{min-height:155px;padding:12px 8px}.equation{font-size:27px;gap:9px}.preview-card{min-width:52px;min-height:60px}.hand-title{margin-top:14px}.game-heading p{min-height:0}.history-panel{padding:4px 14px}.settings+p{font-size:11px}.game-panel .hand{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}}

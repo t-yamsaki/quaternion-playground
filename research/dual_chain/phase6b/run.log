@@ -1,0 +1,37 @@
+assumed model value Prior-DP 0.40382185005861737
+assumed model value Bayes-DP 0.44187525876322753
+assumed model value Prior-DP-Action 0.5262705740663609
+assumed model value Bayes-DP-Action 0.5718749950396824
+assumed model value Switch-DP 0.4091673117504878
+assumed model value Switch-DP-Action 0.5332158944644103
+assumed model value FastSwitch-DP-Action 0.5045138267077663
+safe-select assumed value 0.17555860896176506 feasible fraction by round [1.0, 0.0, 0.36666666666666664, 0.6141666666666666, 0.9585185185185185]
+Random {'known': np.float64(-28.93), 'heldout': np.float64(-36.48), 'switch': np.float64(-34.15), 'noise': np.float64(-25.6), 'equilibrium': np.float64(-30.1)}
+Net {'known': np.float64(2.29), 'heldout': np.float64(-3.31), 'switch': np.float64(2.04), 'noise': np.float64(13.63), 'equilibrium': np.float64(-8.65)}
+Safe {'known': np.float64(10.37), 'heldout': np.float64(-1.95), 'switch': np.float64(14.8), 'noise': np.float64(25.2), 'equilibrium': np.float64(-5.14)}
+Second-best {'known': np.float64(-10.93), 'heldout': np.float64(-17.77), 'switch': np.float64(-19.94), 'noise': np.float64(-4.91), 'equilibrium': np.float64(-8.51)}
+Shift-axis {'known': np.float64(-14.8), 'heldout': np.float64(-23.91), 'switch': np.float64(-10.16), 'noise': np.float64(1.15), 'equilibrium': np.float64(-13.89)}
+Read-safe {'known': np.float64(20.69), 'heldout': np.float64(25.4), 'switch': np.float64(28.49), 'noise': np.float64(17.7), 'equilibrium': np.float64(-13.55)}
+Read-strike {'known': np.float64(21.31), 'heldout': np.float64(25.55), 'switch': np.float64(23.91), 'noise': np.float64(19.27), 'equilibrium': np.float64(-8.45)}
+ModeMix {'known': np.float64(1.18), 'heldout': np.float64(-2.25), 'switch': np.float64(4.68), 'noise': np.float64(8.85), 'equilibrium': np.float64(-10.75)}
+Prior-Now {'known': np.float64(14.0), 'heldout': np.float64(11.92), 'switch': np.float64(35.49), 'noise': np.float64(20.1), 'equilibrium': np.float64(-8.72)}
+Bayes-Now {'known': np.float64(28.0), 'heldout': np.float64(17.02), 'switch': np.float64(20.65), 'noise': np.float64(33.3), 'equilibrium': np.float64(-7.9)}
+Prior-Plan {'known': np.float64(33.1), 'heldout': np.float64(35.72), 'switch': np.float64(37.67), 'noise': np.float64(35.16), 'equilibrium': np.float64(-3.64)}
+Bayes-Plan {'known': np.float64(43.66), 'heldout': np.float64(39.41), 'switch': np.float64(16.45), 'noise': np.float64(44.04), 'equilibrium': np.float64(-3.14)}
+Switch-Plan {'known': np.float64(43.55), 'heldout': np.float64(38.99), 'switch': np.float64(18.19), 'noise': np.float64(44.01), 'equilibrium': np.float64(-3.18)}
+Bayes-Action {'known': np.float64(33.18), 'heldout': np.float64(18.52), 'switch': np.float64(23.87), 'noise': np.float64(33.82), 'equilibrium': np.float64(-6.4)}
+Guarded-25 {'known': np.float64(33.44), 'heldout': np.float64(31.02), 'switch': np.float64(16.13), 'noise': np.float64(34.64), 'equilibrium': np.float64(-2.73)}
+Guarded-50 {'known': np.float64(24.93), 'heldout': np.float64(23.23), 'switch': np.float64(14.79), 'noise': np.float64(26.85), 'equilibrium': np.float64(-2.01)}
+Equilibrium {'known': np.float64(12.61), 'heldout': np.float64(9.42), 'switch': np.float64(9.7), 'noise': np.float64(15.13), 'equilibrium': np.float64(-0.0)}
+Prior-DP {'known': np.float64(30.69), 'heldout': np.float64(34.82), 'switch': np.float64(42.82), 'noise': np.float64(33.36), 'equilibrium': np.float64(-2.93)}
+Bayes-DP {'known': np.float64(46.2), 'heldout': np.float64(39.29), 'switch': np.float64(17.14), 'noise': np.float64(46.69), 'equilibrium': np.float64(-3.42)}
+Prior-DP-Action {'known': np.float64(39.82), 'heldout': np.float64(33.65), 'switch': np.float64(59.03), 'noise': np.float64(42.86), 'equilibrium': np.float64(0.0)}
+Bayes-DP-Action {'known': np.float64(60.28), 'heldout': np.float64(48.05), 'switch': np.float64(33.51), 'noise': np.float64(57.66), 'equilibrium': np.float64(-2.56)}
+Switch-DP {'known': np.float64(44.82), 'heldout': np.float64(39.18), 'switch': np.float64(25.85), 'noise': np.float64(44.1), 'equilibrium': np.float64(-2.72)}
+Switch-DP-Action {'known': np.float64(59.58), 'heldout': np.float64(48.18), 'switch': np.float64(35.59), 'noise': np.float64(57.15), 'equilibrium': np.float64(-2.5)}
+FastSwitch-DP-Action {'known': np.float64(56.75), 'heldout': np.float64(42.11), 'switch': np.float64(39.76), 'noise': np.float64(55.1), 'equilibrium': np.float64(-2.5)}
+Safe-Select {'known': np.float64(15.38), 'heldout': np.float64(12.63), 'switch': np.float64(12.77), 'noise': np.float64(17.98), 'equilibrium': np.float64(0.0)}
+MatchGuard-50 {'known': np.float64(28.14), 'heldout': np.float64(24.42), 'switch': np.float64(13.08), 'noise': np.float64(29.58), 'equilibrium': np.float64(-1.57)}
+MatchGuard-80 {'known': np.float64(18.82), 'heldout': np.float64(15.42), 'switch': np.float64(11.05), 'noise': np.float64(20.91), 'equilibrium': np.float64(-0.63)}
+exploit {'Random': 0.5916666666666668, 'Net': 0.7847222222222222, 'Safe': 0.875, 'Second-best': 1.0, 'Shift-axis': 0.9166666666666666, 'Read-safe': 0.9583333333333333, 'Read-strike': 0.9583333333333333, 'ModeMix': 0.5399305555555556, 'Prior-Now': 0.9583333333333334, 'Bayes-Now': 0.9791666666666667, 'Prior-Plan': 0.9791666666666666, 'Bayes-Plan': 0.9791666666666666, 'Switch-Plan': 0.9791666666666666, 'Bayes-Action': 1.0, 'Guarded-25': 0.7122296845064624, 'Guarded-50': 0.46673000565931266, 'Equilibrium': 1.3009963476899125e-13, 'Prior-DP': 0.7916666666666667, 'Bayes-DP': 0.9791666666666667, 'Prior-DP-Action': 1.0, 'Bayes-DP-Action': 1.0, 'Switch-DP': 0.9583333333333335, 'Switch-DP-Action': 1.0, 'FastSwitch-DP-Action': 1.0, 'Safe-Select': 1.1463052729254741e-13, 'MatchGuard-50': 0.4895833333333983, 'MatchGuard-80': 0.19583333333343741}
+matched prior values {'Prior-DP': 0.3301416441385582, 'Bayes-DP': 0.4418752587632275, 'Prior-DP-Action': 0.42091645833333347, 'Bayes-DP-Action': 0.5718749950396828, 'Safe-Select': 0.17555860896176512, 'Switch-DP': 0.43121788153108465, 'Switch-DP-Action': 0.5664443005952383, 'FastSwitch-DP-Action': 0.548867281746032}
